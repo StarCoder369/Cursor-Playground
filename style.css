@@ -1,0 +1,41 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #09090f;
+  color: white;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  cursor: crosshair;
+}
+
+.startup-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  letter-spacing: -2px;
+}
+
+p {
+  color: #777;
+  font-size: 1rem;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
