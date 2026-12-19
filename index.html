@@ -10,12 +10,277 @@
 
 <body>
 
-    <div class="startup-container">
+    <canvas id="playground"></canvas>
+
+    <div class="startup-container" id="startup">
         <h1>Cursor Playground</h1>
-        <p>Click anywhere to create something.</p>
+        <p>Press a number key to select a tool. Click/drag to do stuff</p>
+        <span>1 - Particles &nbsp; | &nbsp; 2 - Environment</span>
+    </div>
+
+    <div class="top-bar">
+
+        <div class="logo">CURSOR <span>PLAYGROUND</span></div>
+
+        <div class="current-tool">
+            <span class="tool-indicator" id="tool-number">1</span>
+            <span id="tool-name">Particles</span>
+            <span class="subtool-indicator" id="subtool-indicator" hidden>Push</span>
+        </div>
+
+        <button id="settings-toggle" class="settings-toggle">
+            <span>Settings</span>
+            <span>⚙</span>
+        </button>
+
+    </div>
+
+    <aside class="settings-panel" id="settings-panel">
+
+        <div class="panel-header">
+            <div>
+                <span class="panel-eyebrow">TOOL SETTINGS</span>
+                <h2 id="panel-title">Particles</h2>
+            </div>
+
+            <button id="close-settings" class="close-button">×</button>
+        </div>
+
+        <!-- TOOL 1 -->
+
+        <div id="particle-settings">
+
+            <div class="setting-section">
+                <h3>Emission</h3>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="particle-count">Particle count</label>
+                        <span id="particle-count-value">25</span>
+                    </div>
+                    <input type="range" id="particle-count" min="1" max="100" value="25">
+                </div>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="particle-size">Particle size</label>
+                        <span id="particle-size-value">5 px</span>
+                    </div>
+                    <input type="range" id="particle-size" min="1" max="20" value="5">
+                </div>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="particle-speed">Particle speed</label>
+                        <span id="particle-speed-value">120 px</span>
+                    </div>
+                    <input type="range" id="particle-speed" min="10" max="500" value="120">
+                </div>
+
+                <div class="setting" id="lifespan-setting">
+                    <div class="setting-label">
+                        <label for="particle-lifespan">Lifespan</label>
+                        <span id="particle-lifespan-value">1.2 s</span>
+                    </div>
+                    <input type="range" id="particle-lifespan" min="0.2" max="5" step="0.1" value="1.2">
+                </div>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="infinite-lifespan">Infinite lifespan</label>
+                        <p>Particles never disappear naturally.</p>
+                    </div>
+                    <input type="checkbox" id="infinite-lifespan">
+                </div>
+
+                <div class="setting" id="max-particles-setting">
+                    <div class="setting-label">
+                        <label for="max-particles">Maximum particles</label>
+                        <span id="max-particles-value">5000</span>
+                    </div>
+                    <input type="range" id="max-particles" min="100" max="10000" step="100" value="5000">
+                </div>
+
+                <div class="particle-counter">
+                    <span>Active particles</span>
+                    <strong id="particle-counter">0 / 5000</strong>
+                </div>
+            </div>
+
+            <div class="setting-section">
+                <h3>Physics</h3>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="gravity-enabled">Gravity</label>
+                        <p>Pull particles downwards.</p>
+                    </div>
+                    <input type="checkbox" id="gravity-enabled">
+                </div>
+
+                <div class="setting" id="gravity-strength-setting">
+                    <div class="setting-label">
+                        <label for="gravity-strength">Gravity strength</label>
+                        <span id="gravity-strength-value">500</span>
+                    </div>
+                    <input type="range" id="gravity-strength" min="0" max="2000" step="50" value="500">
+                </div>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="collision-enabled">Screen collisions</label>
+                        <p>Particles bounce off screen edges.</p>
+                    </div>
+                    <input type="checkbox" id="collision-enabled" checked>
+                </div>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="fade-enabled">Fade out</label>
+                        <p>Particles become transparent over time.</p>
+                    </div>
+                    <input type="checkbox" id="fade-enabled" checked>
+                </div>
+            </div>
+
+            <div class="setting-section">
+                <h3>Appearance</h3>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="random-colors">Random colors</label>
+                        <p>Use a selection of different colors.</p>
+                    </div>
+                    <input type="checkbox" id="random-colors" checked>
+                </div>
+
+                <div class="setting" id="color-setting">
+                    <div class="setting-label">
+                        <label for="particle-color">Particle color</label>
+                    </div>
+                    <input type="color" id="particle-color" value="#5265d8">
+                </div>
+            </div>
+
+            <button id="clear-particles" class="secondary-button">Clear all particles</button>
+            <button id="reset-settings" class="reset-button">Reset settings</button>
+
+        </div>
+
+        <!-- TOOL 2 -->
+
+        <div id="environment-settings" hidden>
+
+            <div class="setting-section">
+                <h3>Environment tool</h3>
+                <p class="section-description">
+                    Manipulate particles already on the screen.
+                    Select an effect and click or hold anywhere.
+                </p>
+
+                <div class="subtool-grid">
+
+                    <button class="subtool-button active" data-effect="push">
+                        <span class="effect-icon">↗</span>
+                        <span>Push</span>
+                        <kbd>2</kbd>
+                    </button>
+
+                    <button class="subtool-button" data-effect="pull">
+                        <span class="effect-icon">◎</span>
+                        <span>Pull</span>
+                    </button>
+
+                    <button class="subtool-button" data-effect="twist">
+                        <span class="effect-icon">↻</span>
+                        <span>Twist</span>
+                    </button>
+
+                    <button class="subtool-button" data-effect="pulse">
+                        <span class="effect-icon">◉</span>
+                        <span>Pulse</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="setting-section">
+                <h3>Effect properties</h3>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="effect-radius">Effect radius</label>
+                        <span id="effect-radius-value">180 px</span>
+                    </div>
+                    <input type="range" id="effect-radius" min="30" max="1000" value="200">
+                </div>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="effect-strength">Effect strength</label>
+                        <span id="effect-strength-value">700</span>
+                    </div>
+                    <input type="range" id="effect-strength" min="50" max="10000" step="50" value="1000">
+                </div>
+
+                <div class="setting">
+                    <div class="setting-label">
+                        <label for="effect-falloff">Falloff</label>
+                        <span id="effect-falloff-value">2</span>
+                    </div>
+                    <input type="range" id="effect-falloff" min="0.5" max="5" step="0.1" value="2">
+                    <p class="setting-description">
+                        Controls how quickly the effect weakens near its edge.
+                    </p>
+                </div>
+
+                <div class="setting-toggle">
+                    <div>
+                        <label for="show-effect-radius">Show effect radius</label>
+                        <p>Display the effect area around your cursor.</p>
+                    </div>
+                    <input type="checkbox" id="show-effect-radius" checked>
+                </div>
+
+            </div>
+
+            <button id="reset-effect-settings" class="reset-button">Reset effect settings</button>
+
+        </div>
+
+        <!-- OTHER TOOLS -->
+
+        <div id="placeholder-settings" hidden>
+
+            <div class="empty-state">
+                <div class="empty-icon">✳</div>
+                <h3>Nothing here yet</h3>
+                <p>These are just placeholder slots.</p>
+            </div>
+
+        </div>
+
+        <div class="panel-footer">
+
+            <span>KEYBOARD SHORTCUTS</span>
+
+            <div class="key-list">
+                <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd>
+                <kbd>6</kbd><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd>
+            </div>
+
+            <p>Press 2 repeatedly to cycle environment effects.</p>
+
+        </div>
+
+    </aside>
+
+    <div class="custom-cursor" id="custom-cursor">
+        <span id="cursor-shape"></span>
     </div>
 
     <script src="script.js"></script>
+
 </body>
 
 </html>
